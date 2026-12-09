@@ -6,8 +6,8 @@
  */
 
 import Database from 'better-sqlite3';
-import { env } from '$env/dynamic/private';
-import { building, dev } from '$app/environment';
+import * as env from '$app/env/private';
+import { building, dev } from '$app/env';
 import * as fs from 'fs';
 import * as path from 'path';
 

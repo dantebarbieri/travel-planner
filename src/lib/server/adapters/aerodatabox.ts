@@ -10,7 +10,7 @@
 
 import type { Location, Airline, FlightSearchResult } from '$lib/types/travel';
 import { cache, flightStatusCacheKey, airlineCacheKey, airportCacheKey } from '$lib/server/db/cache';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { logger } from '$lib/server/logger';
 
 // =============================================================================

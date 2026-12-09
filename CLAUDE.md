@@ -6,15 +6,15 @@ This document helps AI assistants understand and work with this travel planner c
 
 ## Project Overview
 
-A travel itinerary planning application built with **SvelteKit 5** and **Svelte 5 runes**. Users can create multi-city trips, plan stays (hotel, airbnb, vrbo, hostel, custom), schedule activities and meals, book flights/trains/buses, and view day-by-day itineraries with travel time calculations.
+A travel itinerary planning application built with **SvelteKit 3** and **Svelte 5 runes**. Users can create multi-city trips, plan stays (hotel, airbnb, vrbo, hostel, custom), schedule activities and meals, book flights/trains/buses, and view day-by-day itineraries with travel time calculations.
 
 ## Tech Stack
 
-- **Framework**: SvelteKit 5 with TypeScript
+- **Framework**: SvelteKit 3 with TypeScript
 - **State Management**: Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`)
 - **Styling**: Modern CSS with variables, nesting, container queries, `:has()`, `color-mix()`
 - **Persistence**: localStorage (trip data), SQLite (server cache)
-- **Server**: Node.js with adapter-node, deployable via Docker
+- **Server**: Node.js 24 with adapter-node, deployable via Docker
 - **Export**: PDF (html2pdf.js), DOCX (docx library), JSON
 
 ## Server Architecture

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { browser } from '$app/environment';
+	import { page } from '$app/state';
+	import { browser } from '$app/env';
 	import { goto } from '$app/navigation';
 	import { tripStore } from '$lib/stores/tripStore.svelte';
 	import { settingsStore } from '$lib/stores/settingsStore.svelte';
@@ -27,7 +27,7 @@
 	import TripSettingsModal from '$lib/components/settings/TripSettingsModal.svelte';
 	import { onMount } from 'svelte';
 
-	const tripId = $derived($page.params.id);
+	const tripId = $derived(page.params.id);
 	const trip = $derived(tripStore.state.trips.find((t) => t.id === tripId));
 
 	// Weather data keyed by date, with array of conditions (one per city for that day)
