@@ -19,7 +19,7 @@ import type {
 	StayType
 } from '$lib/types/travel';
 import { cache, foodPlacesCacheKey, attractionPlacesCacheKey, placeDetailsCacheKey, lodgingPlacesCacheKey } from '$lib/server/db/cache';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { fetchWithRetry, HttpError } from '$lib/utils/retry';
 import { warnIfUnsafeUrl } from '$lib/utils/url';
 import { logger } from '$lib/server/logger';

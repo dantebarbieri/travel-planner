@@ -1,6 +1,6 @@
 # Travel Planner
 
-A travel itinerary planning application built with **SvelteKit 5** and **Svelte 5 runes**. Plan multi-city trips, manage lodging, schedule activities and meals, book flights/trains/buses, and view day-by-day itineraries with weather forecasts and travel time calculations.
+A travel itinerary planning application built with **SvelteKit 3** and **Svelte 5 runes**. Plan multi-city trips, manage lodging, schedule activities and meals, book flights/trains/buses, and view day-by-day itineraries with weather forecasts and travel time calculations.
 
 ## Features
 
@@ -17,17 +17,17 @@ A travel itinerary planning application built with **SvelteKit 5** and **Svelte 
 
 ## Tech Stack
 
-- **Frontend**: SvelteKit 5, Svelte 5 (runes), TypeScript
+- **Frontend**: SvelteKit 3, Svelte 5 (runes), TypeScript
 - **Styling**: Modern CSS (container queries, oklch colors, nesting)
-- **Server**: Node.js with adapter-node
+- **Server**: Node.js 24 with adapter-node
 - **Caching**: SQLite (server) + in-memory (client)
 - **APIs**: Geoapify, Foursquare, Open-Meteo, OSRM, AeroDataBox
 
 ## Development
 
 ```bash
-# Install dependencies
-npm install
+# Install locked dependencies with Node.js 24
+npm ci
 
 # Copy environment file and add API keys
 cp .env.example .env

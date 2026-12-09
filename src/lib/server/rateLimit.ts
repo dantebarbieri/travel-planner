@@ -5,7 +5,7 @@
  * This module is in $lib/server/ so it can only be imported server-side.
  */
 
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 interface RateLimitEntry {
 	count: number;

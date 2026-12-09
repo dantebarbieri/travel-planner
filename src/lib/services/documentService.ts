@@ -1,6 +1,6 @@
 import type { Trip, ItineraryDay, DailyItem, Stay, Activity, FoodVenue, TransportLeg } from '$lib/types/travel';
 import { formatDate, formatTime, formatDuration } from '$lib/utils/dates';
-import { Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, BorderStyle } from 'docx';
+import { Document as WordDocument, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, BorderStyle } from 'docx';
 
 // ============ Helper Functions ============
 
@@ -61,7 +61,7 @@ function generateTripHTML(trip: Trip, use24h: boolean = false): string {
 <html>
 <head>
 	<meta charset="UTF-8">
-	<title>${trip.name}</title>
+	<title>${escapeHtml(trip.name)}</title>
 	<style>
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body {
@@ -110,7 +110,7 @@ function generateTripHTML(trip: Trip, use24h: boolean = false): string {
 	<h1>${escapeHtml(trip.name)}</h1>
 	<div class="trip-meta">
 		<div>${formatDate(trip.startDate)} - ${formatDate(trip.endDate)}</div>
-		<div class="cities">${trip.cities.map((c) => c.name).join(' → ')}</div>
+		<div class="cities">${trip.cities.map((c) => escapeHtml(c.name)).join(' → ')}</div>
 	</div>
 `;
 
@@ -174,26 +174,26 @@ export async function exportToPDF(trip: Trip, use24h: boolean = false): Promise<
 
 	const html = generateTripHTML(trip, use24h);
 
-	// Create a temporary container
+	// html2pdf clones the source into its own page-width container.
 	const container = document.createElement('div');
 	container.innerHTML = html;
-	container.style.position = 'absolute';
-	container.style.left = '-9999px';
-	document.body.appendChild(container);
 
 	const options = {
 		margin: 10,
 		filename: `${trip.name.replace(/\s+/g, '-').toLowerCase()}-itinerary.pdf`,
 		image: { type: 'jpeg' as const, quality: 0.98 },
-		html2canvas: { scale: 2, useCORS: true },
+		html2canvas: {
+			scale: 2,
+			useCORS: true,
+			onclone(doc: Document) {
+				// Keep the itinerary's print styles, not app theme colors html2canvas cannot parse.
+				doc.head.querySelectorAll('link[rel="stylesheet"], style').forEach((el) => el.remove());
+			}
+		},
 		jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const }
 	};
 
-	try {
-		await html2pdf().set(options).from(container).save();
-	} finally {
-		document.body.removeChild(container);
-	}
+	await html2pdf().set(options).from(container).save();
 }
 
 // ============ DOCX Export ============
@@ -362,7 +362,7 @@ export async function exportToDOCX(trip: Trip, use24h: boolean = false): Promise
 		}
 	}
 
-	const doc = new Document({
+	const doc = new WordDocument({
 		sections: [
 			{
 				properties: {},

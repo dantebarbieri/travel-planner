@@ -9,7 +9,7 @@
 
 import type { GeoLocation, Address, Location } from '$lib/types/travel';
 import { cache, cityCacheKey, geocodeCacheKey, reverseGeocodeCacheKey, timezoneCacheKey } from '$lib/server/db/cache';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { fetchWithRetry, HttpError } from '$lib/utils/retry';
 import { logger } from '$lib/server/logger';
 
